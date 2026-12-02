@@ -33,5 +33,6 @@
 - **Files changed:** bin/gitstat now uses git rev-parse --show-toplevel rather than checking only for a .git directory; it handles detached HEAD and safely discovers nearby .git directories or worktree .git files. tests/gitstat.test.sh covers nested paths, linked worktrees, detached HEAD, and nearby repository discovery.
 - **Rationale:** The previous script treated every nested directory as outside a repository and failed for Git worktrees because their .git marker is a file, not a directory.
 - **Validation:** Reproduced the failure before the fix. bash -n passed for both scripts; bash tests/gitstat.test.sh passed all four scenarios in the local Linux/Git test harness. Termux-device validation remains outstanding.
-- **Commit accounting:** Implementation commit SHA and PR URL will be added after GitHub confirms them.
+- **Verified commits:** `002f1f21227146d547c60112d257072bd4ae316f` (implementation, tests and handoff); `e04fc11691e209a06a31385d413bf8596ffe93cf` (test-output escape correction). The substantive implementation is one logical change.
+- **Review/handoff:** https://github.com/Khayom1/termux-toolkit/pull/1 is open and unmerged. Termux-device validation remains outstanding.
 - **Handoff:** Review the isolated branch; do not install symlinks or modify the user's live Termux environment from automation.
