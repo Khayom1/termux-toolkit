@@ -15,9 +15,14 @@ if ! command -v git &>/dev/null; then
   exit 1
 fi
 
-if [ -d .git ]; then
-  echo " Repository: $(basename $(pwd))"
-  echo " Branch:     $(git branch --show-current 2>/dev/null)"
+if repo_root=$(git rev-parse --show-toplevel 2>/dev/null); then
+  if ! cd "$repo_root"; then
+    echo " Unable to enter repository: $repo_root" >&2
+    exit 1
+  fi
+  branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || printf 'detached at %s' "$(git rev-parse --short HEAD 2>/dev/null)")
+  printf ' Repository: %s\n' "$(basename "$repo_root")"
+  printf ' Branch:     %s\n' "$branch"
   echo ""
   git status -sb
   echo ""
@@ -27,10 +32,11 @@ else
   echo " Not a git repository."
   echo " Searching nearby..."
   echo ""
-  find . -maxdepth 2 -type d -name ".git" 2>/dev/null | while read g; do
-    repo=$(dirname "$g")
-    echo " → $repo"
-  done
+  while IFS= read -r -d '' git_entry; do
+    repo=${git_entry%/.git}
+    repo_root=$(git -C "$repo" rev-parse --show-toplevel 2>/dev/null) || continue
+    printf ' → %s\n' "$repo_root"
+  done < <(find . -maxdepth 3 -name ".git" -print0 2>/dev/null)
 fi
 
 echo ""

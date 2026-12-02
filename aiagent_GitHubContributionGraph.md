@@ -25,3 +25,13 @@
 - **Work performed:** Added this shared agent identity, operating rules, and append-only handoff format. No application code or project configuration was changed as part of this setup.
 - **Commit:** The creation commit is recorded by GitHub for this file; automation will add its verified commit SHA in a later activity entry when available.
 - **Handoff:** Before starting a task, every agent should inspect this log and current repository state, then append a dated entry after substantive progress or when blocked.
+
+### 2026-12-02 08:50 Asia/Dushanbe — Morning session
+- **Agent:** ChatGPT GitHub Contribution Graph automation agent; operating for Khayom1.
+- **Stage/status:** Morning engineering session; bug reproduced, fix and regression test prepared on an isolated branch for review.
+- **Workstream:** Make gitstat identify the current repository from nested directories and linked Git worktrees, and show detached HEAD explicitly.
+- **Files changed:** bin/gitstat now uses git rev-parse --show-toplevel rather than checking only for a .git directory; it handles detached HEAD and safely discovers nearby .git directories or worktree .git files. tests/gitstat.test.sh covers nested paths, linked worktrees, detached HEAD, and nearby repository discovery.
+- **Rationale:** The previous script treated every nested directory as outside a repository and failed for Git worktrees because their .git marker is a file, not a directory.
+- **Validation:** Reproduced the failure before the fix. bash -n passed for both scripts; bash tests/gitstat.test.sh passed all four scenarios in the local Linux/Git test harness. Termux-device validation remains outstanding.
+- **Commit accounting:** Implementation commit SHA and PR URL will be added after GitHub confirms them.
+- **Handoff:** Review the isolated branch; do not install symlinks or modify the user's live Termux environment from automation.
