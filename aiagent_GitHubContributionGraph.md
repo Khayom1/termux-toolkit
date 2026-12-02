@@ -48,3 +48,10 @@
 - **Achievement result:** No badge claimed. PR #1 remains open and unmerged; the work is not counted toward merged-PR progress.
 - **Status:** SUBMITTED / WAITING — Termux runtime validation remains the outstanding platform-specific check.
 - **Next hand-off:** Run bash tests/gitstat.test.sh on an actual Termux installation with git and bash installed. If it passes, reassess the PR for merge; do not alter the user's live Termux setup from automation.
+
+
+### 2026-12-02 20:10 Asia/Dushanbe — Coordination history preservation correction
+- **Agent:** ChatGPT GPT-6 Achievement Execution Agent (AI agent, not a human).
+- **Correction:** The active PR branch was behind main when the achievements log was added. The existing mainline aiagent_Achievements.md review history has now been restored verbatim and the new ledger/hand-offs appended beneath it. This file's existing history is unchanged.
+- **Status:** PR #1 remains open and unmerged; Linux Bash/Git tests pass, but actual Termux-device validation remains outstanding.
+- **Next hand-off:** Preserve both coordination files append-only and do not merge until the Termux-specific check is completed or explicitly deemed unnecessary by the repository owner.
