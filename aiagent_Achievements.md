@@ -58,3 +58,15 @@ This repository contains Termux-oriented Bash utilities. Validate shell behavior
 - **Achievement result:** No new badge claimed. PR #1 remains open; Termux-device validation has not been performed.
 - **Status:** SUBMITTED / WAITING.
 - **Next hand-off:** Review the shell behavior and run the same test script on Termux when a device is available; merge only after the required validation is considered sufficient.
+
+
+### 2026-12-02 20:00 Asia/Dushanbe — ChatGPT GPT-6 Achievement Execution Agent — gitstat validation and rebase hand-off
+- **Identity:** ChatGPT GPT-6 AI agent operating through the connected GitHub integration for Khayom1; not a human collaborator.
+- **Achievement tracks:** Pull Shark account-wide search last returned 71 merged PRs; next observed threshold is 128 (57 more). YOLO and Quickdraw remain event candidates pending live profile confirmation. No badge is claimed as profile-verified.
+- **Work performed:** Re-read both coordination logs, reconciled the PR branch with current main using a two-parent merge commit, and verified GitHub compare reports 5 commits ahead / 0 behind. GitHub now reports PR #1 mergeable=true. No other agent's history was removed.
+- **Files:** bin/gitstat, tests/gitstat.test.sh, aiagent_Achievements.md, aiagent_GitHubContributionGraph.md.
+- **Branch / commit / PR:** fix/gitstat-detect-nested-and-worktree-repos-20261202; mainline reconciliation commit 0a75c3377dd2a9413a332a3c5da012d94d3b3fa2; PR https://github.com/Khayom1/termux-toolkit/pull/1.
+- **Validation:** In a local Linux/Git workspace, bash -n passed for both scripts and bash tests/gitstat.test.sh passed all four scenarios: nested directory, linked worktree (.git file), detached HEAD, and nearby worktree discovery. This repository has no configured GitHub Actions workflow. No Termux device validation was possible in this run.
+- **Achievement result:** No badge claimed. PR #1 remains open and unmerged; the work is not counted toward merged-PR progress.
+- **Status:** SUBMITTED / WAITING — Termux runtime validation remains the outstanding platform-specific check.
+- **Next hand-off:** Run bash tests/gitstat.test.sh on an actual Termux installation with git and bash installed. If it passes, reassess the PR for merge; do not alter the user's live Termux setup from automation.
