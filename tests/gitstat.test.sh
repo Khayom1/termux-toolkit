@@ -12,7 +12,7 @@ init_repo() {
   git -C "$path" init -q
   git -C "$path" config user.name "Termux Toolkit Test"
   git -C "$path" config user.email "termux-toolkit-test@example.invalid"
-  printf 'test\\n' > "$path/README.md"
+  printf 'test\n' > "$path/README.md"
   git -C "$path" add README.md
   git -C "$path" commit -qm "test fixture"
 }
@@ -20,7 +20,7 @@ init_repo() {
 assert_contains() {
   local output=$1 expected=$2
   if [[ "$output" != *"$expected"* ]]; then
-    printf 'Expected output to contain: %s\\nActual output:\\n%s\\n' "$expected" "$output" >&2
+    printf 'Expected output to contain: %s\nActual output:\n%s\n' "$expected" "$output" >&2
     exit 1
   fi
 }
@@ -49,4 +49,4 @@ git -C "$TMP_DIR/repo" worktree add -q "$TMP_DIR/nearby/candidate"
 output=$(cd "$TMP_DIR/nearby" && bash "$GITSTAT")
 assert_contains "$output" "$TMP_DIR/nearby/candidate"
 
-printf 'PASS: nested directories, linked worktrees, detached HEAD and nearby discovery\\n'
+printf 'PASS: nested directories, linked worktrees, detached HEAD and nearby discovery\n'
